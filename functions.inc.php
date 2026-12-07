@@ -36,9 +36,10 @@ function announcement_getdestinfo($dest) {
 
 function announcement_recordings_usage($recording_id) {
 	$usage_arr = [];
- global $active_modules;
-
-	$results = sql("SELECT announcement_id, description FROM announcement WHERE recording_id = '$recording_id'","getAll",DB_FETCHMODE_ASSOC);
+ 	global $active_modules;
+	global $db;
+	$sql = "SELECT announcement_id, description FROM announcement WHERE recording_id = ?";
+	$results = $db->getAll($sql, [$recording_id], DB_FETCHMODE_ASSOC);
 	if (empty($results)) {
 		return [];
 	} else {
@@ -157,17 +158,18 @@ function announcement_edit($announcement_id, $description, $recording_id, $allow
 
 function announcement_check_destinations($dest=true) {
 	global $active_modules;
-
+	global $db;
 	$destlist = [];
+	$params = [];
 	if (is_array($dest) && empty($dest)) {
 		return $destlist;
 	}
 	$sql = "SELECT announcement_id, post_dest, description FROM announcement ";
 	if ($dest !== true) {
-		$sql .= "WHERE post_dest in ('".implode("','",$dest)."')";
+		$sql .= "WHERE post_dest in (".implode(",",array_fill(0,count($dest),"?")).")";
+		$params = array_values($dest);
 	}
-	$results = sql($sql,"getAll",DB_FETCHMODE_ASSOC);
-
+	$results = $db->getAll($sql, $params, DB_FETCHMODE_ASSOC);
 	$type = $active_modules['announcement']['type'] ?? 'setup';
 
 	foreach ($results as $result) {
@@ -179,6 +181,11 @@ function announcement_check_destinations($dest=true) {
 }
 
 function announcement_change_destination($old_dest, $new_dest) {
-	$sql = 'UPDATE announcement SET post_dest = "' . $new_dest . '" WHERE post_dest= "' . $old_dest . '"';
-	sql($sql, "query");
+	global $db;
+	$sql = 'UPDATE announcement SET post_dest =? WHERE post_dest= ?';
+	$params = [$new_dest, $old_dest];
+	$result = $db->query($sql, $params);
+	if ($db->IsError($result)) {
+		die_freepbx($result->getMessage().$sql);
+	}
 }
