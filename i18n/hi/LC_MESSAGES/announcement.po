@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-06 06:08-0400\n"
+"POT-Creation-Date: 2026-12-14 01:48-0500\n"
 "PO-Revision-Date: 2019-05-08 20:11+0000\n"
 "Last-Translator: Andrew Nagy <andrew.nagy@the159.com>\n"
 "Language-Team: Hindi <http://*/projects/freepbx/announcement/hi/>\n"
@@ -52,7 +52,7 @@ msgstr ""
 msgid "Announcement Description Already Exist"
 msgstr ""
 
-#: functions.inc.php:30 functions.inc.php:47 functions.inc.php:176
+#: functions.inc.php:30 functions.inc.php:48 functions.inc.php:178
 #, php-format
 msgid "Announcement: %s"
 msgstr ""
